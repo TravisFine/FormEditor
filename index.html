@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AWG Emergency Action Plan Form</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root {
+    --ink:#111;
+    --line:#222;
+    --gray:#e6e6e6;
+    --dark:#111;
+    --paper:#fff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f2f2f2;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #202020;
+    color: white;
+    padding: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+  button {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: white;
+    color: #111;
+  }
+  button.primary { background: #ffe66b; }
+  button.danger { background: #ffb3b3; }
+  .hint { font-size: 13px; opacity: .85; margin-left: 6px; }
+  .page-wrap { padding: 18px; }
+  #sheet {
+    width: 8.5in;
+    min-height: 11in;
+    margin: auto;
+    background: var(--paper);
+    padding: .45in .5in;
+    box-shadow: 0 8px 30px rgba(0,0,0,.18);
+    border: 1px solid #ddd;
+  }
+  .topline { border-top: 2px solid #444; margin-bottom: 12px; }
+  .header-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    font-size: 14px;
+    margin: 6px 0 16px;
+  }
+  .header-row div:nth-child(2) { text-align: center; }
+  .header-row div:nth-child(3) { text-align: right; }
+  h1 {
+    text-align: center;
+    font-size: 21px;
+    margin: 0 0 14px;
+    letter-spacing: .2px;
+  }
+  .rule { border-bottom: 2px solid #555; margin-bottom: 10px; }
+  .bar {
+    background: var(--dark);
+    color: white;
+    font-weight: 800;
+    padding: 3px 8px;
+    font-size: 16px;
+    text-transform: uppercase;
+  }
+  .subbar {
+    background: var(--gray);
+    font-weight: 800;
+    padding: 2px 6px;
+    border-top: 1px solid #bbb;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-left: 1px solid transparent;
+  }
+  .grid2 > .col {
+    padding: 4px 8px 6px 8px;
+    border-right: 1.5px solid #333;
+  }
+  .grid2 > .col:nth-child(2n) { border-right: 0; }
+  .row {
+    display: grid;
+    grid-template-columns: 205px 1fr;
+    gap: 6px;
+    align-items: start;
+    min-height: 23px;
+    font-size: 14px;
+  }
+  .row label {
+    font-weight: 800;
+  }
+  .row .value, .wide-value, .editable {
+    min-height: 19px;
+    outline: 1px dashed transparent;
+    padding: 1px 3px;
+    white-space: pre-wrap;
+  }
+  [contenteditable="true"]:focus {
+    outline: 2px solid #ffd84d !important;
+    background: #fff7c7;
+  }
+  .wide {
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    gap: 6px;
+    font-size: 14px;
+    margin: 5px 0;
+  }
+  .contacts {
+    font-size: 14px;
+    margin: 8px 0 4px;
+    white-space: pre-wrap;
+  }
+  .small { font-size: 13px; }
+  .section { margin-top: 6px; }
+  .print-note { display:none; }
+  @media print {
+    body { background:white; }
+    .toolbar { display:none; }
+    .page-wrap { padding:0; }
+    #sheet { box-shadow:none; border:0; width:100%; min-height:auto; padding:.35in .42in; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="primary" onclick="exportPNG()">Export PNG</button>
+    <button onclick="exportPDF()">Export PDF</button>
+    <button onclick="window.print()">Print</button>
+    <button onclick="saveLocal()">Save Edits</button>
+    <button onclick="loadLocal()">Load Saved</button>
+    <button class="danger" onclick="clearLocal()">Clear Saved</button>
+    <span class="hint">Click any text on the form to edit it. Export keeps your edits.</span>
+  </div>
+
+  <div class="page-wrap">
+    <main id="sheet">
+      <div class="topline"></div>
+      <div class="header-row">
+        <div contenteditable="true">AWG Safety Manual</div>
+        <div contenteditable="true">Section 1- Addendum A</div>
+        <div contenteditable="true">Emergency Action Plan</div>
+      </div>
+      <h1 contenteditable="true">EMERGENCY ACTION PLAN (EAP) INFORMATION SHEET</h1>
+      <div class="rule"></div>
+
+      <div class="bar">BRANCH INFORMATION</div>
+      <div class="grid2">
+        <div class="col">
+          <div class="row"><label>Branch Location:</label><div class="value" contenteditable="true">2450 Shader Road, Orlando, FL, 32804</div></div>
+          <div class="row"><label>Contact:</label><div class="value" contenteditable="true">Mike Fine</div></div>
+          <div class="row"><label>Phone #:</label><div class="value" contenteditable="true">(407)-293-3733</div></div>
+          <div class="row"><label>Cell Phone #:</label><div class="value" contenteditable="true">(407) 383-5148</div></div>
+          <div class="row"><label>Fax #</label><div class="value" contenteditable="true">(407)-293-3730</div></div>
+        </div>
+        <div class="col">
+          <div class="row"><label>Emergency Response Provider During Transportation Only</label><div class="value" contenteditable="true">Chemtrec&nbsp;&nbsp;&nbsp;(800)-424-9300</div></div>
+          <div class="row"><label>Security Co. Provider:</label><div class="value" contenteditable="true">InterFace&nbsp;&nbsp;&nbsp;1 800 727 1668</div></div>
+          <div class="row"><label>Emergency Coordinator:</label><div class="value" contenteditable="true">Mike Fine&nbsp;&nbsp;(407)-383-5148</div></div>
+          <div class="row"><label>Emergency Alternate:</label><div class="value" contenteditable="true">Herbie King&nbsp;&nbsp;(407) 432-3950</div></div>
+        </div>
+      </div>
+      <div class="wide"><label><b>Indoor Assembly Area:</b></label><div class="wide-value" contenteditable="true">Down Stairs Meeting Room</div></div>
+      <div class="wide"><label><b>Outdoor Assembly Area (Primary):</b></label><div class="wide-value" contenteditable="true">Front Parking Lot</div></div>
+      <br>
+      <div class="wide"><label><b>Outdoor Assembly Area (Secondary):</b></label><div class="wide-value" contenteditable="true">Out Side of West Fence</div></div>
+
+      <div class="contacts" contenteditable="true"><b>Employee Emergency Contacts ( Name/Phone #s):</b> Mike Fine, (407)-383-5148;
+Nathaniel Burris, Herbie King, (407)-432-3950; 689 318-1727</div>
+
+      <div class="bar">EMERGENCY RESPONSE</div>
+      <div class="grid2">
+        <div class="col">
+          <div class="subbar">Fire Department</div>
+          <div class="row"><label>Name:</label><div class="value" contenteditable="true">Orange County Fire Dept</div></div>
+          <div class="row"><label>Address:</label><div class="value" contenteditable="true">78 West Central Blvd</div></div>
+          <div class="row"><label>City, State Zip:</label><div class="value" contenteditable="true">Orlando, FL 32801</div></div>
+          <div class="row"><label>Non-Emergency Phone:</label><div class="value" contenteditable="true">(407)-246-3473</div></div>
+          <div class="row"><label>Fax:</label><div class="value" contenteditable="true"></div></div>
+        </div>
+        <div class="col">
+          <div class="subbar">Sheriff Department</div>
+          <div class="row"><label>Name:</label><div class="value" contenteditable="true">Orange County Sheriff</div></div>
+          <div class="row"><label>Address:</label><div class="value" contenteditable="true">2500 West Colonial Drive</div></div>
+          <div class="row"><label>City, State Zip:</label><div class="value" contenteditable="true">Orlando, FL 32804</div></div>
+          <div class="row"><label>Non-Emergency Phone:</label><div class="value" contenteditable="true">(407)-254-7000</div></div>
+          <div class="row"><label>Fax:</label><div class="value" contenteditable="true"></div></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="col">
+          <div class="subbar">Police Department</div>
+          <div class="row"><label>Name:</label><div class="value" contenteditable="true">Orlando Police Dept</div></div>
+          <div class="row"><label>Address:</label><div class="value" contenteditable="true">4801 Silver Star Road</div></div>
+          <div class="row"><label>City, State Zip:</label><div class="value" contenteditable="true">Orlando, FL 32808</div></div>
+          <div class="row"><label>Non-Emergency Phone:</label><div class="value" contenteditable="true">(407)-297-2083</div></div>
+          <div class="row"><label>Fax:</label><div class="value" contenteditable="true"></div></div>
+        </div>
+        <div class="col">
+          <div class="subbar">Hospital</div>
+          <div class="row"><label>Name:</label><div class="value" contenteditable="true">Adventhealth</div></div>
+          <div class="row"><label>Address:</label><div class="value" contenteditable="true">601 East Rollins Street</div></div>
+          <div class="row"><label>City, State Zip:</label><div class="value" contenteditable="true">Orlando, FL 32803</div></div>
+          <div class="row"><label>Non-Emergency Phone:</label><div class="value" contenteditable="true">(407)-303-5600</div></div>
+          <div class="row"><label>Fax:</label><div class="value" contenteditable="true"></div></div>
+        </div>
+      </div>
+
+      <div class="bar section">UTILITIES</div>
+      <div class="grid2">
+        <div class="col">
+          <div class="subbar">Electric Company</div>
+          <div class="row"><label>Name:</label><div class="value" contenteditable="true">Duke Energy</div></div>
+          <div class="row"><label>Address:</label><div class="value" contenteditable="true"></div></div>
+          <div class="row"><label>City, State Zip:</label><div class="value" contenteditable="true">Orlando, FL</div></div>
+          <div class="row"><label>Contact:</label><div class="value" contenteditable="true"></div></div>
+          <div class="row"><label>Phone:</label><div class="value" contenteditable="true">(877)-372-8477</div></div>
+          <div class="row"><label>Account Number:</label><div class="value" contenteditable="true">NA</div></div>
+          <div class="row"><label>Location of shut off:</label><div class="value" contenteditable="true">Northwest corner of bldg (outside ) Main Power panel inside blgd Northwest corner</div></div>
+        </div>
+        <div class="col">
+          <div class="subbar">Gas Company</div>
+          <div class="row"><label>Name:</label><div class="value" contenteditable="true">Na</div></div>
+          <div class="row"><label>Address:</label><div class="value" contenteditable="true"></div></div>
+          <div class="row"><label>City, State Zip:</label><div class="value" contenteditable="true"></div></div>
+          <div class="row"><label>Contact:</label><div class="value" contenteditable="true"></div></div>
+          <div class="row"><label>Phone:</label><div class="value" contenteditable="true"></div></div>
+          <div class="row"><label>Account Number:</label><div class="value" contenteditable="true"></div></div>
+          <div class="row"><label>Location of shut off:</label><div class="value" contenteditable="true"></div></div>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:22px;">
+        <div class="col">
+          <div class="subbar">Water Company</div>
+          <div class="row"><label>Name:</label><div class="value" contenteditable="true">Orlando Utilities Commission</div></div>
+          <div class="row"><label>Address:</label><div class="value" contenteditable="true">100 West Anderson Street</div></div>
+          <div class="row"><label>City, State Zip:</label><div class="value" contenteditable="true">Orlando, FL 32801</div></div>
+          <div class="row"><label>Contact:</label><div class="value" contenteditable="true">Na</div></div>
+          <div class="row"><label>Phone:</label><div class="value" contenteditable="true">(407)-432-9018</div></div>
+          <div class="row"><label>Account Number:</label><div class="value" contenteditable="true">na</div></div>
+          <div class="row"><label>Location of shut off:</label><div class="value" contenteditable="true">Front Parking Lot in Grass area</div></div>
+        </div>
+        <div class="col">
+          <div class="subbar">Phone Company</div>
+          <div class="row"><label>Name:</label><div class="value" contenteditable="true">Spectrum</div></div>
+          <div class="row"><label>Address:</label><div class="value" contenteditable="true">3767 All American Blvd</div></div>
+          <div class="row"><label>City, State Zip:</label><div class="value" contenteditable="true">Orlando, FL 32810</div></div>
+          <div class="row"><label>Contact:</label><div class="value" contenteditable="true">Na</div></div>
+          <div class="row"><label>Phone:</label><div class="value" contenteditable="true">(855)-855-4575</div></div>
+          <div class="row"><label>Account Number:</label><div class="value" contenteditable="true">NA</div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script>
+const STORAGE_KEY = "awg_eap_form_v1";
+
+function getEditables() {
+  return Array.from(document.querySelectorAll('#sheet [contenteditable="true"]'));
+}
+
+function saveLocal() {
+  const data = getEditables().map(el => el.innerHTML);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  alert("Saved on this browser.");
+}
+
+function loadLocal() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return alert("No saved version found.");
+  const data = JSON.parse(raw);
+  getEditables().forEach((el, i) => { if (data[i] !== undefined) el.innerHTML = data[i]; });
+}
+
+function clearLocal() {
+  if (confirm("Clear saved edits from this browser?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    alert("Saved edits cleared.");
+  }
+}
+
+async function captureSheet() {
+  const sheet = document.getElementById("sheet");
+  document.activeElement.blur();
+  return await html2canvas(sheet, {
+    scale: 2.5,
+    backgroundColor: "#ffffff",
+    useCORS: true
+  });
+}
+
+async function exportPNG() {
+  const canvas = await captureSheet();
+  const link = document.createElement("a");
+  link.download = "AWG_EAP_Information_Sheet.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+
+async function exportPDF() {
+  const canvas = await captureSheet();
+  const imgData = canvas.toDataURL("image/png");
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF("p", "in", "letter");
+  pdf.addImage(imgData, "PNG", 0, 0, 8.5, 11);
+  pdf.save("AWG_EAP_Information_Sheet.pdf");
+}
+
+// Auto-load saved edits
+window.addEventListener("load", () => {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    try {
+      const data = JSON.parse(raw);
+      getEditables().forEach((el, i) => { if (data[i] !== undefined) el.innerHTML = data[i]; });
+    } catch {}
+  }
+});
+</script>
+</body>
+</html>
